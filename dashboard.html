@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calma — Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:      #F5F0FF;
+      --lilas:   #E8DEFF;
+      --menta:   #D4F0E8;
+      --pessego: #FFE4D6;
+      --tinta:   #2D2640;
+      --muted:   #7C6E9A;
+      --border:  rgba(45,38,64,0.1);
+      --sidebar: 220px;
+      --serif:   'Playfair Display', Georgia, serif;
+      --sans:    'DM Sans', system-ui, sans-serif;
+    }
+
+    html, body { height: 100%; background: var(--bg); color: var(--tinta); font-family: var(--sans); font-weight: 300; }
+
+    .layout { display: flex; min-height: 100vh; }
+
+    /* ── SIDEBAR ── */
+    .sidebar {
+      width: var(--sidebar);
+      flex-shrink: 0;
+      background: var(--tinta);
+      display: flex;
+      flex-direction: column;
+      padding: 2rem 1.25rem;
+      position: fixed;
+      top: 0; left: 0; bottom: 0;
+    }
+
+    .sidebar-logo {
+      font-family: var(--serif);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--lilas);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-bottom: 2.5rem;
+    }
+
+    .logo-dot { width: 7px; height: 7px; background: #B09FD8; border-radius: 50%; flex-shrink: 0; }
+
+    .nav-label {
+      font-size: 0.65rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(232,222,255,0.3);
+      margin-bottom: 0.5rem;
+      padding-left: 0.75rem;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 0.6rem 0.75rem;
+      border-radius: 9px;
+      color: rgba(232,222,255,0.5);
+      text-decoration: none;
+      font-size: 0.86rem;
+      margin-bottom: 2px;
+      transition: background 0.18s, color 0.18s;
+      white-space: nowrap;
+    }
+
+    .nav-item:hover  { background: rgba(232,222,255,0.07); color: var(--lilas); }
+    .nav-item.active { background: rgba(232,222,255,0.12); color: var(--lilas); font-weight: 500; }
+    .nav-icon { font-size: 14px; width: 16px; text-align: center; flex-shrink: 0; }
+
+    .sidebar-bottom { margin-top: auto; }
+
+    .user-block {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 0.65rem 0.75rem;
+      border-radius: 10px;
+      background: rgba(232,222,255,0.07);
+      margin-bottom: 0.6rem;
+      min-width: 0;
+    }
+
+    .user-avatar {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      background: var(--lilas);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: #6B5BAA;
+      flex-shrink: 0;
+    }
+
+    .user-info { min-width: 0; }
+    .user-name  { font-size: 0.8rem; color: var(--lilas); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .user-email { font-size: 0.68rem; color: rgba(232,222,255,0.35); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .btn-sair {
+      width: 100%;
+      padding: 0.5rem;
+      background: transparent;
+      border: 1px solid rgba(232,222,255,0.12);
+      border-radius: 8px;
+      color: rgba(232,222,255,0.4);
+      font-family: var(--sans);
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .btn-sair:hover { background: rgba(232,222,255,0.07); color: rgba(232,222,255,0.65); }
+
+    /* ── MAIN ── */
+    .main {
+      margin-left: var(--sidebar);
+      flex: 1;
+      padding: 2.5rem 2.5rem;
+      min-width: 0;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 2rem;
+      gap: 1rem;
+    }
+
+    .greeting-eyebrow { font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase; color: #B09FD8; margin-bottom: 0.25rem; }
+
+    .greeting-title {
+      font-family: var(--serif);
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      line-height: 1.2;
+    }
+
+    .greeting-title em { font-style: italic; font-weight: 400; color: #8B74C8; }
+
+    .date-pill {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.45rem 0.9rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* ── GRID DUAS COLUNAS ── */
+    .content-grid {
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .col-left { min-width: 0; }
+
+    /* ── CARD BASE ── */
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.75rem 2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+      gap: 1rem;
+    }
+
+    .card-title { font-family: var(--serif); font-size: 1.15rem; font-weight: 700; }
+    .card-sub   { font-size: 0.78rem; color: var(--muted); margin-top: 3px; }
+
+    /* ── BARRA DE PROGRESSO ── */
+    .prog-bar { display: flex; gap: 5px; flex-shrink: 0; }
+
+    .prog-seg { width: 32px; height: 4px; border-radius: 2px; background: var(--lilas); transition: background 0.3s; }
+    .prog-seg.done { background: #8B74C8; }
+
+    /* ── CHECK-IN ── */
+    .question-wrap { animation: fadeUp 0.3s ease both; }
+
+    .question-text {
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      font-weight: 700;
+      line-height: 1.35;
+      margin-bottom: 1.25rem;
+    }
+
+    .options { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
+
+    .opt {
+      padding: 0.5rem 1.1rem;
+      border-radius: 100px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+      white-space: nowrap;
+    }
+
+    .opt:hover    { background: var(--lilas); color: #5C4A9A; border-color: rgba(107,91,170,0.25); }
+    .opt.selected { background: var(--lilas); color: #5C4A9A; border-color: rgba(107,91,170,0.4); font-weight: 500; }
+
+    .question-footer { display: flex; align-items: center; justify-content: space-between; }
+    .step-label { font-size: 0.78rem; color: var(--muted); }
+
+    .btn-next {
+      background: var(--tinta);
+      color: var(--bg);
+      border: none;
+      padding: 0.65rem 1.6rem;
+      border-radius: 100px;
+      font-family: var(--sans);
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+      opacity: 0.35;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.15s;
+    }
+
+    .btn-next.on { opacity: 1; pointer-events: all; }
+    .btn-next.on:hover { opacity: 0.85; transform: translateY(-1px); }
+
+    .done-wrap { text-align: center; padding: 0.75rem 0; animation: fadeUp 0.35s ease both; }
+
+    .done-circle {
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      background: var(--menta);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem;
+      margin: 0 auto 1rem;
+    }
+
+    .done-title { font-family: var(--serif); font-size: 1.2rem; font-weight: 700; margin-bottom: 0.35rem; }
+    .done-sub   { font-size: 0.85rem; color: var(--muted); }
+
+    /* ── HISTÓRICO ── */
+    .section-label { font-family: var(--serif); font-size: 1.1rem; font-weight: 700; margin-bottom: 1rem; }
+
+    .hist-list { display: flex; flex-direction: column; gap: 0.6rem; }
+
+    .hist-row {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .hist-date { font-size: 0.78rem; color: var(--muted); min-width: 90px; flex-shrink: 0; }
+    .hist-tags { display: flex; gap: 0.45rem; flex-wrap: wrap; }
+
+    .tag { padding: 0.22rem 0.7rem; border-radius: 100px; font-size: 0.73rem; font-weight: 500; }
+    .tag-h { background: var(--lilas);   color: #6B5BAA; }
+    .tag-e { background: var(--menta);   color: #2A6B52; }
+    .tag-s { background: var(--pessego); color: #9A5A45; }
+
+    .hist-empty {
+      background: #fff;
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* ── DIÁRIO ── */
+    .diario-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.5rem 1.75rem;
+      position: sticky;
+      top: 2rem;
+    }
+
+    .diario-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 0.85rem;
+    }
+
+    .diario-title { font-family: var(--serif); font-size: 1.1rem; font-weight: 700; }
+    .diario-data  { font-size: 0.7rem; color: var(--muted); }
+
+    .diario-textarea {
+      width: 100%;
+      min-height: 200px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--bg);
+      padding: 1rem;
+      font-family: var(--serif);
+      font-size: 0.9rem;
+      color: var(--tinta);
+      line-height: 1.75;
+      resize: vertical;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .diario-textarea::placeholder { color: rgba(124,110,154,0.4); font-style: italic; }
+    .diario-textarea:focus { border-color: #B09FD8; box-shadow: 0 0 0 3px rgba(176,159,216,0.12); }
+
+    .diario-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 0.85rem;
+    }
+
+    .diario-chars { font-size: 0.7rem; color: var(--muted); }
+
+    .btn-salvar {
+      background: var(--tinta);
+      color: var(--bg);
+      border: none;
+      padding: 0.5rem 1.2rem;
+      border-radius: 100px;
+      font-family: var(--sans);
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .btn-salvar:hover { opacity: 0.8; }
+
+    .diario-ok {
+      font-size: 0.72rem;
+      color: #2A6B52;
+      margin-top: 0.35rem;
+      text-align: right;
+      opacity: 0;
+      transition: opacity 0.3s;
+      min-height: 16px;
+    }
+
+    .diario-ok.vis { opacity: 1; }
+
+    .entradas-lista { margin-top: 1.25rem; }
+
+    .entrada {
+      border-top: 1px solid var(--border);
+      padding-top: 0.8rem;
+      margin-top: 0.8rem;
+    }
+
+    .entrada-data  { font-size: 0.68rem; color: var(--muted); margin-bottom: 0.3rem; }
+
+    .entrada-texto {
+      font-family: var(--serif);
+      font-size: 0.84rem;
+      line-height: 1.6;
+      color: var(--tinta);
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* ── ANIMAÇÕES ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── RESPONSIVO ── */
+    @media (max-width: 900px) {
+      .content-grid { grid-template-columns: 1fr; }
+      .diario-card  { position: static; }
+    }
+
+    @media (max-width: 720px) {
+      .sidebar { display: none; }
+      .main { margin-left: 0; padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <a href="index.html" class="sidebar-logo">calma <span class="logo-dot"></span></a>
+    <p class="nav-label">Menu</p>
+    <a href="dashboard.html" class="nav-item active"><span class="nav-icon">🏠</span> Início</a>
+    <a href="relatorio.html" class="nav-item"><span class="nav-icon">📈</span> Relatório</a>
+    <a href="configuracoes.html" class="nav-item"><span class="nav-icon">⚙️</span> Configurações</a>
+    <div class="sidebar-bottom">
+      <div class="user-block">
+        <div class="user-avatar" id="sb-avatar">--</div>
+        <div class="user-info">
+          <div class="user-name"  id="sb-nome">...</div>
+          <div class="user-email" id="sb-email">...</div>
+        </div>
+      </div>
+      <button class="btn-sair" onclick="sair()">Sair</button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <div class="topbar">
+      <div>
+        <p class="greeting-eyebrow" id="periodo">Bom dia</p>
+        <h1 class="greeting-title">Olá, <em id="nome-exibido">...</em></h1>
+      </div>
+      <div class="date-pill" id="data-pill"></div>
+    </div>
+
+    <!-- GRID: check-in + diário lado a lado em telas grandes -->
+    <div class="content-grid">
+
+      <!-- COLUNA ESQUERDA -->
+      <div class="col-left">
+
+        <!-- CHECK-IN -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <p class="card-title">Check-in de hoje</p>
+              <p class="card-sub" id="card-sub">Responda 3 perguntas rápidas sobre como você está.</p>
+            </div>
+            <div class="prog-bar">
+              <div class="prog-seg" id="p1"></div>
+              <div class="prog-seg" id="p2"></div>
+              <div class="prog-seg" id="p3"></div>
+            </div>
+          </div>
+          <div id="checkin-area"></div>
+        </div>
+
+        <!-- HISTÓRICO -->
+        <p class="section-label">Histórico recente</p>
+        <div class="hist-list" id="hist-list"></div>
+
+      </div>
+
+      <!-- COLUNA DIREITA: DIÁRIO -->
+      <div>
+        <div class="diario-card">
+          <div class="diario-header">
+            <p class="diario-title">Diário</p>
+            <span class="diario-data" id="diario-data"></span>
+          </div>
+          <textarea
+            class="diario-textarea"
+            id="diario-texto"
+            placeholder="Como você está se sentindo hoje? Escreva livremente…"
+            oninput="atualizarChars()"
+          ></textarea>
+          <div class="diario-footer">
+            <span class="diario-chars" id="diario-chars">0 caracteres</span>
+            <button class="btn-salvar" onclick="salvarDiario()">Salvar</button>
+          </div>
+          <p class="diario-ok" id="diario-ok">✓ Salvo com sucesso</p>
+          <div class="entradas-lista" id="entradas-lista"></div>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+</div>
+
+<script>
+  // ── AUTH ──
+  var usuario = JSON.parse(localStorage.getItem('calma_usuario_ativo') || 'null');
+  if (!usuario) { window.location.href = 'login.html'; }
+
+  var nome = usuario.nome || usuario.email.split('@')[0];
+  document.getElementById('nome-exibido').textContent = nome;
+  document.getElementById('sb-nome').textContent      = nome;
+  document.getElementById('sb-email').textContent     = usuario.email;
+  document.getElementById('sb-avatar').textContent    = nome.slice(0, 2).toUpperCase();
+
+  var hora = new Date().getHours();
+  document.getElementById('periodo').textContent = hora < 12 ? 'Bom dia' : hora < 18 ? 'Boa tarde' : 'Boa noite';
+
+  var hoje    = new Date();
+  var hojeStr = hoje.toISOString().slice(0, 10);
+  var dataFmt = hoje.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
+  document.getElementById('data-pill').textContent  = dataFmt.charAt(0).toUpperCase() + dataFmt.slice(1);
+  document.getElementById('diario-data').textContent = hoje.toLocaleDateString('pt-BR', { day: 'numeric', month: 'short' });
+
+  // ── CHECK-IN ──
+  var PERGUNTAS = [
+    { id: 'humor',   texto: 'Como está seu humor agora?',       opcoes: ['Ótimo 😄','Bem','Tranquilo','Ansioso','Triste','Irritado'] },
+    { id: 'energia', texto: 'Como está sua energia hoje?',      opcoes: ['Cheia de energia','Bem disposto','Normal','Cansado','Esgotado'] },
+    { id: 'sono',    texto: 'Como foi seu sono ontem à noite?', opcoes: ['Muito bem','Razoável','Pouco','Muito pouco','Mal'] }
+  ];
+
+  var CHAVE_HOJE = 'calma_checkin_' + usuario.email + '_' + hojeStr;
+  var etapa = 0;
+  var respostas = {};
+
+  function barra(completo) {
+    PERGUNTAS.forEach(function(_, i) {
+      document.getElementById('p' + (i + 1)).classList.toggle('done', completo || i < etapa);
+    });
+  }
+
+  function renderPergunta() {
+    barra(false);
+    var p = PERGUNTAS[etapa];
+    var opcoesHTML = p.opcoes.map(function(op) {
+      var safe = op.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+      return '<button class="opt" onclick="escolher(this,\'' + safe + '\')">' + op + '</button>';
+    }).join('');
+    document.getElementById('checkin-area').innerHTML =
+      '<div class="question-wrap">' +
+        '<p class="question-text">' + p.texto + '</p>' +
+        '<div class="options">' + opcoesHTML + '</div>' +
+        '<div class="question-footer">' +
+          '<span class="step-label">Pergunta ' + (etapa + 1) + ' de ' + PERGUNTAS.length + '</span>' +
+          '<button class="btn-next" id="btn-av" onclick="avancar()">' +
+            (etapa < PERGUNTAS.length - 1 ? 'Próxima →' : 'Concluir ✓') +
+          '</button>' +
+        '</div>' +
+      '</div>';
+  }
+
+  function escolher(el, valor) {
+    document.querySelectorAll('.opt').forEach(function(o) { o.classList.remove('selected'); });
+    el.classList.add('selected');
+    respostas[PERGUNTAS[etapa].id] = valor;
+    document.getElementById('btn-av').classList.add('on');
+  }
+
+  function avancar() {
+    if (!respostas[PERGUNTAS[etapa].id]) return;
+    etapa++;
+    if (etapa < PERGUNTAS.length) {
+      renderPergunta();
+    } else {
+      var dados = Object.assign({}, respostas, { data: hojeStr });
+      localStorage.setItem(CHAVE_HOJE, JSON.stringify(dados));
+      concluido();
+      carregarHistorico();
+    }
+  }
+
+  function concluido() {
+    barra(true);
+    document.getElementById('card-sub').textContent = 'Tudo certo por hoje!';
+    document.getElementById('checkin-area').innerHTML =
+      '<div class="done-wrap">' +
+        '<div class="done-circle">✓</div>' +
+        '<p class="done-title">Check-in concluído!</p>' +
+        '<p class="done-sub">Volte amanhã para continuar seu acompanhamento.</p>' +
+      '</div>';
+  }
+
+  if (localStorage.getItem(CHAVE_HOJE)) { concluido(); } else { renderPergunta(); }
+
+  // ── HISTÓRICO ──
+  function carregarHistorico() {
+    var lista = [];
+    for (var i = 0; i < 7; i++) {
+      var d = new Date(hoje);
+      d.setDate(d.getDate() - i);
+      var chave = 'calma_checkin_' + usuario.email + '_' + d.toISOString().slice(0, 10);
+      var raw = localStorage.getItem(chave);
+      if (raw) {
+        var obj = JSON.parse(raw);
+        obj._data = d;
+        lista.push(obj);
+      }
+    }
+    var el = document.getElementById('hist-list');
+    if (!lista.length) {
+      el.innerHTML = '<div class="hist-empty">Nenhum check-in ainda. Complete o de hoje para começar!</div>';
+      return;
+    }
+    el.innerHTML = lista.map(function(r) {
+      var lbl = r._data.toLocaleDateString('pt-BR', { weekday: 'short', day: 'numeric', month: 'short' });
+      lbl = lbl.charAt(0).toUpperCase() + lbl.slice(1);
+      return '<div class="hist-row">' +
+        '<span class="hist-date">' + lbl + '</span>' +
+        '<div class="hist-tags">' +
+          '<span class="tag tag-h">' + (r.humor   || '—') + '</span>' +
+          '<span class="tag tag-e">' + (r.energia || '—') + '</span>' +
+          '<span class="tag tag-s">' + (r.sono    || '—') + '</span>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+  }
+
+  carregarHistorico();
+
+  // ── DIÁRIO ──
+  var CHAVE_DIARIO = 'calma_diario_' + usuario.email;
+
+  function getDiarios() {
+    return JSON.parse(localStorage.getItem(CHAVE_DIARIO) || '[]');
+  }
+
+  function atualizarChars() {
+    var txt = document.getElementById('diario-texto').value;
+    document.getElementById('diario-chars').textContent = txt.length + ' caractere' + (txt.length !== 1 ? 's' : '');
+  }
+
+  function salvarDiario() {
+    var texto = document.getElementById('diario-texto').value.trim();
+    if (!texto) return;
+
+    var entradas = getDiarios();
+
+    // Substitui entrada do dia se já existir
+    var idx = entradas.findIndex(function(e) { return e.data === hojeStr; });
+    if (idx >= 0) {
+      entradas[idx] = { data: hojeStr, texto: texto };
+    } else {
+      entradas.unshift({ data: hojeStr, texto: texto });
+    }
+
+    // Guarda no máximo 30 entradas
+    if (entradas.length > 30) { entradas = entradas.slice(0, 30); }
+
+    localStorage.setItem(CHAVE_DIARIO, JSON.stringify(entradas));
+
+    var ok = document.getElementById('diario-ok');
+    ok.classList.add('vis');
+    setTimeout(function() { ok.classList.remove('vis'); }, 2500);
+
+    renderEntradas();
+  }
+
+  function renderEntradas() {
+    var entradas = getDiarios();
+    // Exibe entradas anteriores (não a de hoje, que já está no textarea)
+    var anteriores = entradas.filter(function(e) { return e.data !== hojeStr; });
+    var el = document.getElementById('entradas-lista');
+
+    if (!anteriores.length) { el.innerHTML = ''; return; }
+
+    el.innerHTML = anteriores.slice(0, 5).map(function(e) {
+      var d = new Date(e.data + 'T12:00:00');
+      var lbl = d.toLocaleDateString('pt-BR', { weekday: 'short', day: 'numeric', month: 'short' });
+      lbl = lbl.charAt(0).toUpperCase() + lbl.slice(1);
+      return '<div class="entrada">' +
+        '<p class="entrada-data">' + lbl + '</p>' +
+        '<p class="entrada-texto">' + e.texto.replace(/</g, '&lt;') + '</p>' +
+      '</div>';
+    }).join('');
+  }
+
+  // Carrega entrada de hoje se já existir
+  (function() {
+    var entradas = getDiarios();
+    var hoje_entry = entradas.find(function(e) { return e.data === hojeStr; });
+    if (hoje_entry) {
+      document.getElementById('diario-texto').value = hoje_entry.texto;
+      atualizarChars();
+    }
+    renderEntradas();
+  })();
+
+  // ── SAIR ──
+  function sair() {
+    localStorage.removeItem('calma_usuario_ativo');
+    window.location.href = 'login.html';
+  }
+</script>
+
+</body>
+</html>

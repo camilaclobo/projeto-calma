@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calma — Entrar</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:      #F5F0FF;
+      --bg2:     #EDE5FF;
+      --lilas:   #E8DEFF;
+      --menta:   #D4F0E8;
+      --pessego: #FFE4D6;
+      --tinta:   #2D2640;
+      --muted:   #7C6E9A;
+      --border:  rgba(45,38,64,0.1);
+      --error:   #C0392B;
+      --serif:   'Playfair Display', Georgia, serif;
+      --sans:    'DM Sans', system-ui, sans-serif;
+    }
+
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--tinta);
+      font-family: var(--sans);
+      font-size: 16px;
+      font-weight: 300;
+    }
+
+    .page {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    /* ── LADO ESQUERDO ── */
+    .left {
+      background: var(--tinta);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .left::before {
+      content: '';
+      position: absolute;
+      top: -80px; right: -80px;
+      width: 320px; height: 320px;
+      background: rgba(232,222,255,0.06);
+      border-radius: 50%;
+    }
+
+    .left::after {
+      content: '';
+      position: absolute;
+      bottom: -60px; left: -60px;
+      width: 240px; height: 240px;
+      background: rgba(212,240,232,0.05);
+      border-radius: 50%;
+    }
+
+    .left-logo {
+      font-family: var(--serif);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--lilas);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .logo-dot {
+      width: 7px; height: 7px;
+      background: #B09FD8;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .left-body { position: relative; z-index: 1; }
+
+    .left-body blockquote {
+      font-family: var(--serif);
+      font-size: clamp(1.4rem, 2.5vw, 2rem);
+      font-weight: 400;
+      font-style: italic;
+      color: var(--lilas);
+      line-height: 1.45;
+      margin-bottom: 1.5rem;
+      letter-spacing: -0.3px;
+    }
+
+    .left-body cite {
+      font-size: 0.8rem;
+      color: rgba(232,222,255,0.4);
+      font-style: normal;
+      letter-spacing: 0.5px;
+    }
+
+    .left-footer {
+      font-size: 0.75rem;
+      color: rgba(232,222,255,0.25);
+      position: relative; z-index: 1;
+    }
+
+    /* ── LADO DIREITO ── */
+    .right {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+
+    .form-box {
+      width: 100%;
+      max-width: 380px;
+    }
+
+    .form-header { margin-bottom: 2rem; }
+
+    .form-header h1 {
+      font-family: var(--serif);
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 0.4rem;
+    }
+
+    .form-header p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      background: var(--lilas);
+      border-radius: 10px;
+      padding: 4px;
+      margin-bottom: 2rem;
+    }
+
+    .tab {
+      flex: 1;
+      padding: 0.55rem;
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: 500;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+      color: var(--muted);
+      border: none;
+      background: transparent;
+      font-family: var(--sans);
+    }
+
+    .tab.active {
+      background: #fff;
+      color: var(--tinta);
+      box-shadow: 0 1px 4px rgba(45,38,64,0.1);
+    }
+
+    /* Campos */
+    .field { margin-bottom: 1.1rem; }
+
+    .field label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--tinta);
+      margin-bottom: 0.4rem;
+      letter-spacing: 0.2px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      color: var(--tinta);
+      font-family: var(--sans);
+      font-size: 0.92rem;
+      font-weight: 300;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .field input:focus {
+      border-color: #B09FD8;
+      box-shadow: 0 0 0 3px rgba(176,159,216,0.15);
+    }
+
+    .field input.error { border-color: var(--error); }
+
+    .field-error {
+      font-size: 0.75rem;
+      color: var(--error);
+      margin-top: 0.35rem;
+      display: none;
+    }
+
+    .field-error.visible { display: block; }
+
+    /* Botão */
+    .btn-submit {
+      width: 100%;
+      padding: 0.9rem;
+      background: var(--tinta);
+      color: var(--bg);
+      border: none;
+      border-radius: 100px;
+      font-family: var(--sans);
+      font-size: 0.92rem;
+      font-weight: 500;
+      cursor: pointer;
+      margin-top: 0.5rem;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    .btn-submit:hover { opacity: 0.85; transform: translateY(-1px); }
+    .btn-submit:active { transform: scale(0.99); }
+
+    /* Mensagem de erro global */
+    .alert {
+      background: #FFF0EF;
+      border: 1px solid rgba(192,57,43,0.2);
+      color: var(--error);
+      font-size: 0.82rem;
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
+      margin-bottom: 1.25rem;
+      display: none;
+    }
+
+    .alert.visible { display: block; }
+
+    /* Mensagem de sucesso */
+    .alert-success {
+      background: var(--menta);
+      border: 1px solid rgba(45,38,64,0.08);
+      color: #2A6B52;
+      font-size: 0.82rem;
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
+      margin-bottom: 1.25rem;
+      display: none;
+    }
+
+    .alert-success.visible { display: block; }
+
+    .form-footer {
+      text-align: center;
+      margin-top: 1.5rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .form-footer a {
+      color: #8B74C8;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .form-footer a:hover { text-decoration: underline; }
+
+    /* Responsivo */
+    @media (max-width: 700px) {
+      .page { grid-template-columns: 1fr; }
+      .left { display: none; }
+      .right { padding: 2rem 1.5rem; align-items: flex-start; padding-top: 3rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- ESQUERDA -->
+  <div class="left">
+    <a href="index.html" class="left-logo">
+      calma <span class="logo-dot"></span>
+    </a>
+    <div class="left-body">
+      <blockquote>"Pequenos check-ins diários que revelam grandes padrões sobre você."</blockquote>
+      <cite>— Calma, 2025</cite>
+    </div>
+    <div class="left-footer">© 2025 Calma. Feito com cuidado.</div>
+  </div>
+
+  <!-- DIREITA -->
+  <div class="right">
+    <div class="form-box">
+
+      <div class="form-header">
+        <h1 id="form-title">Bem-vindo de volta</h1>
+        <p id="form-subtitle">Entre na sua conta para continuar seu acompanhamento.</p>
+      </div>
+
+      <div class="tabs">
+        <button class="tab active" id="tab-login" onclick="switchTab('login')">Entrar</button>
+        <button class="tab" id="tab-cadastro" onclick="switchTab('cadastro')">Criar conta</button>
+      </div>
+
+      <div class="alert" id="alert-error"></div>
+      <div class="alert-success" id="alert-success"></div>
+
+      <form id="form" onsubmit="handleSubmit(event)" novalidate>
+
+        <!-- Campo nome (só no cadastro) -->
+        <div class="field" id="field-nome" style="display:none">
+          <label for="nome">Seu nome</label>
+          <input type="text" id="nome" placeholder="Como podemos te chamar?" autocomplete="name" />
+          <span class="field-error" id="err-nome">Por favor, insira seu nome.</span>
+        </div>
+
+        <div class="field">
+          <label for="email">E-mail</label>
+          <input type="email" id="email" placeholder="seu@email.com" autocomplete="email" />
+          <span class="field-error" id="err-email">Insira um e-mail válido.</span>
+        </div>
+
+        <div class="field">
+          <label for="senha">Senha</label>
+          <input type="password" id="senha" placeholder="••••••••" autocomplete="current-password" />
+          <span class="field-error" id="err-senha">A senha deve ter pelo menos 6 caracteres.</span>
+        </div>
+
+        <!-- Confirmar senha (só no cadastro) -->
+        <div class="field" id="field-confirmar" style="display:none">
+          <label for="confirmar">Confirmar senha</label>
+          <input type="password" id="confirmar" placeholder="••••••••" autocomplete="new-password" />
+          <span class="field-error" id="err-confirmar">As senhas não coincidem.</span>
+        </div>
+
+        <button type="submit" class="btn-submit" id="btn-submit">Entrar</button>
+      </form>
+
+      <p class="form-footer" id="form-footer">
+        Não tem conta? <a href="#" onclick="switchTab('cadastro'); return false;">Criar gratuitamente</a>
+      </p>
+
+    </div>
+  </div>
+
+</div>
+
+<script>
+  let modoAtual = 'login';
+
+  function switchTab(modo) {
+    modoAtual = modo;
+    const isLogin = modo === 'login';
+
+    document.getElementById('tab-login').classList.toggle('active', isLogin);
+    document.getElementById('tab-cadastro').classList.toggle('active', !isLogin);
+
+    document.getElementById('form-title').textContent     = isLogin ? 'Bem-vindo de volta' : 'Crie sua conta';
+    document.getElementById('form-subtitle').textContent  = isLogin
+      ? 'Entre na sua conta para continuar seu acompanhamento.'
+      : 'Comece de graça. Sem cartão de crédito.';
+    document.getElementById('btn-submit').textContent     = isLogin ? 'Entrar' : 'Criar conta';
+    document.getElementById('form-footer').innerHTML      = isLogin
+      ? 'Não tem conta? <a href="#" onclick="switchTab(\'cadastro\'); return false;">Criar gratuitamente</a>'
+      : 'Já tem conta? <a href="#" onclick="switchTab(\'login\'); return false;">Entrar</a>';
+
+    document.getElementById('field-nome').style.display      = isLogin ? 'none' : 'block';
+    document.getElementById('field-confirmar').style.display = isLogin ? 'none' : 'block';
+
+    limparErros();
+  }
+
+  function limparErros() {
+    document.querySelectorAll('.field input').forEach(i => i.classList.remove('error'));
+    document.querySelectorAll('.field-error').forEach(e => e.classList.remove('visible'));
+    document.getElementById('alert-error').classList.remove('visible');
+    document.getElementById('alert-success').classList.remove('visible');
+  }
+
+  function mostrarErro(id, inputId) {
+    document.getElementById(id).classList.add('visible');
+    document.getElementById(inputId).classList.add('error');
+  }
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    limparErros();
+
+    const email    = document.getElementById('email').value.trim();
+    const senha    = document.getElementById('senha').value;
+    const emailOk  = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    let valido     = true;
+
+    if (!emailOk) { mostrarErro('err-email', 'email'); valido = false; }
+    if (senha.length < 6) { mostrarErro('err-senha', 'senha'); valido = false; }
+
+    if (modoAtual === 'cadastro') {
+      const nome      = document.getElementById('nome').value.trim();
+      const confirmar = document.getElementById('confirmar').value;
+
+      if (!nome) { mostrarErro('err-nome', 'nome'); valido = false; }
+      if (confirmar !== senha) { mostrarErro('err-confirmar', 'confirmar'); valido = false; }
+
+      if (!valido) return;
+
+      const usuarios = JSON.parse(localStorage.getItem('calma_usuarios') || '{}');
+      if (usuarios[email]) {
+        const alerta = document.getElementById('alert-error');
+        alerta.textContent = 'Este e-mail já está cadastrado. Tente entrar.';
+        alerta.classList.add('visible');
+        return;
+      }
+
+      usuarios[email] = { nome, senha };
+      localStorage.setItem('calma_usuarios', JSON.stringify(usuarios));
+      localStorage.setItem('calma_usuario_ativo', JSON.stringify({ email, nome }));
+
+      const ok = document.getElementById('alert-success');
+      ok.textContent = 'Conta criada! Redirecionando…';
+      ok.classList.add('visible');
+
+      setTimeout(() => { window.location.href = 'dashboard.html'; }, 1200);
+
+    } else {
+      if (!valido) return;
+
+      const usuarios = JSON.parse(localStorage.getItem('calma_usuarios') || '{}');
+      const user     = usuarios[email];
+
+      if (!user || user.senha !== senha) {
+        const alerta = document.getElementById('alert-error');
+        alerta.textContent = 'E-mail ou senha incorretos.';
+        alerta.classList.add('visible');
+        return;
+      }
+
+      localStorage.setItem('calma_usuario_ativo', JSON.stringify({ email, nome: user.nome }));
+      window.location.href = 'dashboard.html';
+    }
+  }
+
+  // Se já estiver logado, vai direto pro dashboard
+  if (localStorage.getItem('calma_usuario_ativo')) {
+    window.location.href = 'dashboard.html';
+  }
+</script>
+
+</body>
+</html>

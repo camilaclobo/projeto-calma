@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calma — Como você está, de verdade?</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:      #F5F0FF;
+      --bg2:     #EDE5FF;
+      --lilas:   #E8DEFF;
+      --menta:   #D4F0E8;
+      --pessego: #FFE4D6;
+      --tinta:   #2D2640;
+      --muted:   #7C6E9A;
+      --border:  rgba(45,38,64,0.1);
+      --serif:   'Playfair Display', Georgia, serif;
+      --sans:    'DM Sans', system-ui, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--tinta);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.6;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* ── HEADER ── */
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 7%;
+      background: rgba(245,240,255,0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      font-family: var(--serif);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--tinta);
+      letter-spacing: -0.3px;
+    }
+
+    .logo-dot {
+      display: inline-block;
+      width: 7px; height: 7px;
+      background: #B09FD8;
+      border-radius: 50%;
+      margin-left: 3px;
+      vertical-align: middle;
+      position: relative;
+      top: -2px;
+    }
+
+    nav { display: flex; align-items: center; gap: 2rem; }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.82rem;
+      letter-spacing: 0.4px;
+      transition: color 0.2s;
+    }
+
+    nav a:hover { color: var(--tinta); }
+
+    .btn-nav {
+      background: var(--tinta) !important;
+      color: var(--bg) !important;
+      padding: 0.55rem 1.3rem;
+      border-radius: 100px;
+      font-size: 0.82rem !important;
+      font-weight: 500 !important;
+      transition: opacity 0.2s !important;
+    }
+
+    .btn-nav:hover { opacity: 0.8; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 9rem 7% 5rem;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--lilas);
+      color: #6B5BAA;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      padding: 0.4rem 1rem;
+      border-radius: 100px;
+      border: 1px solid rgba(107,91,170,0.2);
+      margin-bottom: 2rem;
+      animation: fadeUp 0.7s ease both;
+    }
+
+    .badge-dot {
+      width: 6px; height: 6px;
+      background: #B09FD8;
+      border-radius: 50%;
+    }
+
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.8rem, 5.5vw, 4.8rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -1.5px;
+      max-width: 700px;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.7s 0.1s ease both;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      font-weight: 400;
+      color: #8B74C8;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 460px;
+      margin-bottom: 2.5rem;
+      line-height: 1.8;
+      animation: fadeUp 0.7s 0.2s ease both;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      animation: fadeUp 0.7s 0.3s ease both;
+    }
+
+    .btn-primary {
+      background: var(--tinta);
+      color: var(--bg);
+      padding: 0.9rem 2.2rem;
+      border-radius: 100px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+
+    .btn-primary:hover { opacity: 0.85; transform: translateY(-1px); }
+
+    .btn-ghost {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 2px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .btn-ghost:hover { color: var(--tinta); border-color: var(--tinta); }
+
+    /* Hero visual — cartão flutuante */
+    .hero-card {
+      margin-top: 4.5rem;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 2rem 2.5rem;
+      max-width: 400px;
+      width: 100%;
+      text-align: left;
+      box-shadow: 0 8px 40px rgba(45,38,64,0.08);
+      animation: fadeUp 0.7s 0.4s ease both;
+    }
+
+    .card-question {
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--tinta);
+      margin-bottom: 1.25rem;
+    }
+
+    .mood-options {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+
+    .mood-pill {
+      padding: 0.45rem 1rem;
+      border-radius: 100px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      border: 1px solid transparent;
+      cursor: default;
+    }
+
+    .mood-active {
+      background: var(--lilas);
+      color: #5C4A9A;
+      border-color: rgba(107,91,170,0.2);
+    }
+
+    .mood-idle {
+      background: var(--bg);
+      color: var(--muted);
+      border-color: var(--border);
+    }
+
+    .card-footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .progress-dots { display: flex; gap: 5px; }
+
+    .dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+    }
+
+    .dot-filled { background: #B09FD8; }
+    .dot-empty  { background: var(--border); }
+
+    /* ── COMO FUNCIONA ── */
+    .how {
+      padding: 6rem 7%;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #B09FD8;
+      font-weight: 500;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-family: var(--serif);
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.8px;
+      max-width: 440px;
+      margin-bottom: 3.5rem;
+    }
+
+    .section-title em { font-style: italic; font-weight: 400; color: #8B74C8; }
+
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+
+    .step {
+      padding: 2rem;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      transition: transform 0.25s;
+    }
+
+    .step:hover { transform: translateY(-4px); }
+
+    .step:nth-child(1) { background: var(--lilas); }
+    .step:nth-child(2) { background: var(--menta); }
+    .step:nth-child(3) { background: var(--pessego); }
+
+    .step-num {
+      font-family: var(--serif);
+      font-size: 2.2rem;
+      font-weight: 700;
+      opacity: 0.25;
+      line-height: 1;
+      margin-bottom: 1rem;
+      color: var(--tinta);
+    }
+
+    .step h3 {
+      font-family: var(--serif);
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+      color: var(--tinta);
+    }
+
+    .step p { font-size: 0.88rem; color: var(--muted); line-height: 1.7; }
+
+    /* ── BENEFÍCIOS ── */
+    .benefits {
+      padding: 6rem 7%;
+      background: var(--tinta);
+      color: var(--bg);
+    }
+
+    .benefits-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .benefits .section-eyebrow { color: rgba(232,222,255,0.4); }
+    .benefits .section-title { color: var(--bg); max-width: 100%; margin-bottom: 3rem; }
+    .benefits .section-title em { color: #C4B0F0; }
+
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: rgba(232,222,255,0.1);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .benefit {
+      background: rgba(45,38,64,0.0);
+      padding: 2rem 1.75rem;
+      transition: background 0.25s;
+    }
+
+    .benefit:hover { background: rgba(232,222,255,0.05); }
+
+    .benefit-icon {
+      width: 40px; height: 40px;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+      margin-bottom: 1.25rem;
+    }
+
+    .benefit h3 {
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+      color: var(--lilas);
+    }
+
+    .benefit p { font-size: 0.87rem; color: rgba(232,222,255,0.55); line-height: 1.7; }
+
+    /* ── DEPOIMENTO ── */
+    .testimonial {
+      padding: 7rem 7%;
+      max-width: 780px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .stars { font-size: 1rem; color: #C4A8F0; letter-spacing: 3px; margin-bottom: 1.5rem; }
+
+    .quote {
+      font-family: var(--serif);
+      font-size: clamp(1.3rem, 2.8vw, 2rem);
+      font-weight: 400;
+      font-style: italic;
+      line-height: 1.5;
+      color: var(--tinta);
+      margin-bottom: 2.5rem;
+      letter-spacing: -0.3px;
+    }
+
+    .author {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.9rem;
+    }
+
+    .avatar {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: var(--lilas);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #6B5BAA;
+      border: 1px solid rgba(107,91,170,0.15);
+    }
+
+    .author-info strong { display: block; font-size: 0.9rem; font-weight: 500; }
+    .author-info span   { font-size: 0.78rem; color: var(--muted); }
+
+    /* ── CTA FINAL ── */
+    .cta {
+      padding: 6rem 7%;
+      background: var(--lilas);
+      text-align: center;
+    }
+
+    .cta h2 {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 4.5vw, 3.5rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -1px;
+      margin-bottom: 1.25rem;
+    }
+
+    .cta h2 em { font-style: italic; font-weight: 400; color: #8B74C8; }
+    .cta p { color: var(--muted); max-width: 400px; margin: 0 auto 2.5rem; font-size: 0.95rem; line-height: 1.8; }
+
+    .cta-note {
+      margin: 1rem auto 0;
+      font-size: 0.75rem;
+      color: var(--muted);
+      letter-spacing: 0.3px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 7%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    footer p { font-size: 0.78rem; color: var(--muted); }
+
+    footer nav a {
+      font-size: 0.78rem;
+      margin-left: 1.5rem;
+      color: var(--muted);
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .steps         { grid-template-columns: 1fr; }
+      .benefits-grid { grid-template-columns: 1fr; }
+      nav a:not(.btn-nav) { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo">calma<span class="logo-dot"></span></div>
+    <nav>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#beneficios">Benefícios</a>
+      <a href="#cta" class="btn-nav">Começar grátis</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      Check-in diário de saúde mental
+    </div>
+    <h1>Como você está,<br /><em>de verdade?</em></h1>
+    <p>Três perguntas por dia. Padrões que revelam o que você ainda não viu sobre si mesmo. Sem julgamento, sem pressão.</p>
+    <div class="hero-actions">
+      <a href="#cta" class="btn-primary">Começar grátis</a>
+      <a href="#como-funciona" class="btn-ghost">Ver como funciona →</a>
+    </div>
+
+    <div class="hero-card">
+      <p class="card-question">Como está sua energia hoje?</p>
+      <div class="mood-options">
+        <span class="mood-pill mood-active">Tranquilo</span>
+        <span class="mood-pill mood-idle">Ansioso</span>
+        <span class="mood-pill mood-idle">Cansado</span>
+        <span class="mood-pill mood-idle">Animado</span>
+        <span class="mood-pill mood-idle">Sobrecarregado</span>
+      </div>
+      <div class="card-footer-row">
+        <span>Pergunta 1 de 3</span>
+        <div class="progress-dots">
+          <span class="dot dot-filled"></span>
+          <span class="dot dot-empty"></span>
+          <span class="dot dot-empty"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMO FUNCIONA -->
+  <section class="how" id="como-funciona">
+    <p class="section-eyebrow">Como funciona</p>
+    <h2 class="section-title">Simples como<br /><em>respirar.</em></h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <h3>Responda 3 perguntas</h3>
+        <p>Todo dia, um check-in rápido sobre seu humor, energia e sono. Leva menos de dois minutos.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <h3>Veja seus padrões</h3>
+        <p>O Calma identifica conexões entre seus hábitos e seu bem-estar ao longo do tempo.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h3>Cuide de si com clareza</h3>
+        <p>Com mais autoconhecimento, você toma decisões melhores sobre descanso, trabalho e relações.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BENEFÍCIOS -->
+  <section class="benefits" id="beneficios">
+    <div class="benefits-inner">
+      <p class="section-eyebrow">Benefícios</p>
+      <h2 class="section-title">Feito para <em>você</em>,<br />não para diagnósticos.</h2>
+      <div class="benefits-grid">
+        <div class="benefit">
+          <div class="benefit-icon" style="background:rgba(232,222,255,0.1)">🌙</div>
+          <h3>Sem pressão</h3>
+          <p>Sem pontuações, sem alertas alarmistas. Só você e seus sentimentos, num espaço seguro.</p>
+        </div>
+        <div class="benefit">
+          <div class="benefit-icon" style="background:rgba(212,240,232,0.1)">📈</div>
+          <h3>Padrões reais</h3>
+          <p>Visualize como seu humor muda com as estações, o ciclo mensal, o trabalho ou o sono.</p>
+        </div>
+        <div class="benefit">
+          <div class="benefit-icon" style="background:rgba(255,228,214,0.1)">🔒</div>
+          <h3>100% privado</h3>
+          <p>Seus dados ficam no seu dispositivo. Nunca vendemos, nunca compartilhamos.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEPOIMENTO -->
+  <section class="testimonial">
+    <div class="stars">★★★★★</div>
+    <p class="quote">"Nunca imaginei que três perguntas por dia pudessem me mostrar tanto sobre mim mesma. Percebi que fico ansiosa toda segunda — e isso já mudou minha rotina."</p>
+    <div class="author">
+      <div class="avatar">LC</div>
+      <div class="author-info">
+        <strong>Larissa Campos</strong>
+        <span>Designer · São Paulo</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section class="cta" id="cta">
+    <h2>Comece a se<br /><em>conhecer hoje.</em></h2>
+    <p>Grátis para sempre no plano básico. Sem cartão de crédito, sem compromisso.</p>
+    <a href="login.html" class="btn-primary">Criar minha conta grátis</a>
+
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="logo">calma<span class="logo-dot"></span></div>
+    <p>© 2025 Calma. Feito com cuidado.</p>
+    <nav>
+      <a href="#">Privacidade</a>
+      <a href="#">Termos</a>
+      <a href="#">Contato</a>
+    </nav>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calma — Configurações</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:      #F5F0FF;
+      --lilas:   #E8DEFF;
+      --menta:   #D4F0E8;
+      --pessego: #FFE4D6;
+      --tinta:   #2D2640;
+      --muted:   #7C6E9A;
+      --border:  rgba(45,38,64,0.1);
+      --danger:  #C0392B;
+      --sidebar: 220px;
+      --serif:   'Playfair Display', Georgia, serif;
+      --sans:    'DM Sans', system-ui, sans-serif;
+    }
+
+    html, body { height: 100%; background: var(--bg); color: var(--tinta); font-family: var(--sans); font-weight: 300; }
+
+    .layout { display: flex; min-height: 100vh; }
+
+    /* ── SIDEBAR ── */
+    .sidebar {
+      width: var(--sidebar);
+      flex-shrink: 0;
+      background: var(--tinta);
+      display: flex;
+      flex-direction: column;
+      padding: 2rem 1.25rem;
+      position: fixed;
+      top: 0; left: 0; bottom: 0;
+    }
+
+    .sidebar-logo {
+      font-family: var(--serif);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--lilas);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-bottom: 2.5rem;
+    }
+
+    .logo-dot { width: 7px; height: 7px; background: #B09FD8; border-radius: 50%; flex-shrink: 0; }
+
+    .nav-label {
+      font-size: 0.65rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(232,222,255,0.3);
+      margin-bottom: 0.5rem;
+      padding-left: 0.75rem;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 0.6rem 0.75rem;
+      border-radius: 9px;
+      color: rgba(232,222,255,0.5);
+      text-decoration: none;
+      font-size: 0.86rem;
+      margin-bottom: 2px;
+      transition: background 0.18s, color 0.18s;
+      white-space: nowrap;
+    }
+
+    .nav-item:hover  { background: rgba(232,222,255,0.07); color: var(--lilas); }
+    .nav-item.active { background: rgba(232,222,255,0.12); color: var(--lilas); font-weight: 500; }
+    .nav-icon { font-size: 14px; width: 16px; text-align: center; flex-shrink: 0; }
+
+    .sidebar-bottom { margin-top: auto; }
+
+    .user-block {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 0.65rem 0.75rem;
+      border-radius: 10px;
+      background: rgba(232,222,255,0.07);
+      margin-bottom: 0.6rem;
+      min-width: 0;
+    }
+
+    .user-avatar {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      background: var(--lilas);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: #6B5BAA;
+      flex-shrink: 0;
+    }
+
+    .user-info { min-width: 0; }
+    .user-name  { font-size: 0.8rem; color: var(--lilas); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .user-email { font-size: 0.68rem; color: rgba(232,222,255,0.35); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .btn-sair {
+      width: 100%;
+      padding: 0.5rem;
+      background: transparent;
+      border: 1px solid rgba(232,222,255,0.12);
+      border-radius: 8px;
+      color: rgba(232,222,255,0.4);
+      font-family: var(--sans);
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .btn-sair:hover { background: rgba(232,222,255,0.07); color: rgba(232,222,255,0.65); }
+
+    /* ── MAIN ── */
+    .main {
+      margin-left: var(--sidebar);
+      flex: 1;
+      padding: 2.5rem 2.5rem;
+      min-width: 0;
+      max-width: 700px;
+    }
+
+    .topbar { margin-bottom: 2rem; }
+
+    .page-eyebrow { font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase; color: #B09FD8; margin-bottom: 0.25rem; }
+
+    .page-title {
+      font-family: var(--serif);
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      line-height: 1.2;
+    }
+
+    .page-title em { font-style: italic; font-weight: 400; color: #8B74C8; }
+
+    /* ── SEÇÕES ── */
+    .secao {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.75rem 2rem;
+      margin-bottom: 1.25rem;
+      animation: fadeUp 0.4s ease both;
+    }
+
+    .secao-titulo {
+      font-family: var(--serif);
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+
+    .secao-desc {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+      line-height: 1.6;
+    }
+
+    /* ── CAMPOS ── */
+    .campo { margin-bottom: 1.1rem; }
+
+    .campo:last-of-type { margin-bottom: 0; }
+
+    .campo label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--tinta);
+      margin-bottom: 0.4rem;
+    }
+
+    .campo input {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg);
+      color: var(--tinta);
+      font-family: var(--sans);
+      font-size: 0.92rem;
+      font-weight: 300;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .campo input:focus {
+      border-color: #B09FD8;
+      box-shadow: 0 0 0 3px rgba(176,159,216,0.12);
+    }
+
+    .campo input.error { border-color: var(--danger); }
+
+    .campo-erro {
+      font-size: 0.75rem;
+      color: var(--danger);
+      margin-top: 0.35rem;
+      display: none;
+    }
+
+    .campo-erro.vis { display: block; }
+
+    /* ── RODAPÉ DA SEÇÃO ── */
+    .secao-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 1.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .msg-ok {
+      font-size: 0.78rem;
+      color: #2A6B52;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .msg-ok.vis { opacity: 1; }
+
+    /* ── BOTÕES ── */
+    .btn-salvar {
+      background: var(--tinta);
+      color: var(--bg);
+      border: none;
+      padding: 0.65rem 1.5rem;
+      border-radius: 100px;
+      font-family: var(--sans);
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .btn-salvar:hover { opacity: 0.8; }
+
+    .btn-perigo {
+      background: transparent;
+      color: var(--danger);
+      border: 1px solid rgba(192,57,43,0.25);
+      padding: 0.65rem 1.5rem;
+      border-radius: 100px;
+      font-family: var(--sans);
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .btn-perigo:hover { background: rgba(192,57,43,0.05); border-color: rgba(192,57,43,0.5); }
+
+    /* ── AVATAR GRANDE ── */
+    .perfil-topo {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      margin-bottom: 1.75rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .avatar-grande {
+      width: 60px; height: 60px;
+      border-radius: 50%;
+      background: var(--lilas);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--serif);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #6B5BAA;
+      flex-shrink: 0;
+    }
+
+    .perfil-info strong { display: block; font-size: 1rem; font-weight: 500; margin-bottom: 2px; }
+    .perfil-info span   { font-size: 0.8rem; color: var(--muted); }
+
+    /* ── ESTATÍSTICAS ── */
+    .stats-row {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .stat-box {
+      flex: 1;
+      min-width: 100px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-family: var(--serif);
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #8B74C8;
+      display: block;
+    }
+
+    .stat-lbl { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+
+    /* ── MODAL DE CONFIRMAÇÃO ── */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(45,38,64,0.5);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-overlay.vis { display: flex; }
+
+    .modal {
+      background: #fff;
+      border-radius: 18px;
+      padding: 2rem;
+      max-width: 380px;
+      width: 90%;
+      text-align: center;
+    }
+
+    .modal-icon {
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      background: #FFF0EF;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem;
+      margin: 0 auto 1rem;
+    }
+
+    .modal h3 {
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .modal p { font-size: 0.85rem; color: var(--muted); line-height: 1.6; margin-bottom: 1.5rem; }
+
+    .modal-btns { display: flex; gap: 0.75rem; justify-content: center; }
+
+    .btn-cancelar {
+      background: var(--bg);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 0.6rem 1.4rem;
+      border-radius: 100px;
+      font-family: var(--sans);
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-cancelar:hover { background: var(--lilas); }
+
+    .btn-confirmar {
+      background: var(--danger);
+      color: #fff;
+      border: none;
+      padding: 0.6rem 1.4rem;
+      border-radius: 100px;
+      font-family: var(--sans);
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .btn-confirmar:hover { opacity: 0.85; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 720px) {
+      .sidebar { display: none; }
+      .main { margin-left: 0; padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <a href="index.html" class="sidebar-logo">calma <span class="logo-dot"></span></a>
+    <p class="nav-label">Menu</p>
+    <a href="dashboard.html" class="nav-item"><span class="nav-icon">🏠</span> Início</a>
+    <a href="relatorio.html" class="nav-item"><span class="nav-icon">📈</span> Relatório</a>
+    <a href="configuracoes.html" class="nav-item active"><span class="nav-icon">⚙️</span> Configurações</a>
+    <div class="sidebar-bottom">
+      <div class="user-block">
+        <div class="user-avatar" id="sb-avatar">--</div>
+        <div class="user-info">
+          <div class="user-name"  id="sb-nome">...</div>
+          <div class="user-email" id="sb-email">...</div>
+        </div>
+      </div>
+      <button class="btn-sair" onclick="sair()">Sair</button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <div class="topbar">
+      <p class="page-eyebrow">Conta</p>
+      <h1 class="page-title">Configurações</h1>
+    </div>
+
+    <!-- PERFIL -->
+    <div class="secao">
+      <div class="perfil-topo">
+        <div class="avatar-grande" id="avatar-grande">--</div>
+        <div class="perfil-info">
+          <strong id="perfil-nome">...</strong>
+          <span id="perfil-email">...</span>
+        </div>
+      </div>
+
+      <div class="stats-row" id="stats-row"></div>
+    </div>
+
+    <!-- EDITAR PERFIL -->
+    <div class="secao">
+      <p class="secao-titulo">Editar perfil</p>
+      <p class="secao-desc">Atualize seu nome ou endereço de e-mail.</p>
+
+      <div class="campo">
+        <label for="edit-nome">Nome</label>
+        <input type="text" id="edit-nome" />
+      </div>
+
+      <div class="campo">
+        <label for="edit-email">E-mail</label>
+        <input type="email" id="edit-email" />
+        <span class="campo-erro" id="err-email">Insira um e-mail válido.</span>
+      </div>
+
+      <div class="secao-footer">
+        <span class="msg-ok" id="ok-perfil">✓ Perfil atualizado</span>
+        <button class="btn-salvar" onclick="salvarPerfil()">Salvar alterações</button>
+      </div>
+    </div>
+
+    <!-- ALTERAR SENHA -->
+    <div class="secao">
+      <p class="secao-titulo">Alterar senha</p>
+      <p class="secao-desc">Escolha uma senha com pelo menos 6 caracteres.</p>
+
+      <div class="campo">
+        <label for="senha-atual">Senha atual</label>
+        <input type="password" id="senha-atual" placeholder="••••••••" />
+        <span class="campo-erro" id="err-senha-atual">Senha atual incorreta.</span>
+      </div>
+
+      <div class="campo">
+        <label for="senha-nova">Nova senha</label>
+        <input type="password" id="senha-nova" placeholder="••••••••" />
+        <span class="campo-erro" id="err-senha-nova">Mínimo de 6 caracteres.</span>
+      </div>
+
+      <div class="campo">
+        <label for="senha-conf">Confirmar nova senha</label>
+        <input type="password" id="senha-conf" placeholder="••••••••" />
+        <span class="campo-erro" id="err-senha-conf">As senhas não coincidem.</span>
+      </div>
+
+      <div class="secao-footer">
+        <span class="msg-ok" id="ok-senha">✓ Senha alterada</span>
+        <button class="btn-salvar" onclick="salvarSenha()">Alterar senha</button>
+      </div>
+    </div>
+
+    <!-- ZONA DE PERIGO -->
+    <div class="secao">
+      <p class="secao-titulo">Zona de perigo</p>
+      <p class="secao-desc">Ações irreversíveis. Prossiga com cuidado.</p>
+
+      <div style="display:flex; flex-direction:column; gap:0.75rem;">
+        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.75rem;">
+          <div>
+            <p style="font-size:0.88rem; font-weight:500;">Apagar todos os check-ins</p>
+            <p style="font-size:0.78rem; color:var(--muted); margin-top:2px;">Remove todo o histórico de check-ins. O diário não é afetado.</p>
+          </div>
+          <button class="btn-perigo" onclick="abrirModal('checkins')">Apagar check-ins</button>
+        </div>
+
+        <div style="border-top:1px solid var(--border); padding-top:0.75rem; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.75rem;">
+          <div>
+            <p style="font-size:0.88rem; font-weight:500;">Apagar todas as entradas do diário</p>
+            <p style="font-size:0.78rem; color:var(--muted); margin-top:2px;">Remove todos os textos salvos no diário. Check-ins não são afetados.</p>
+          </div>
+          <button class="btn-perigo" onclick="abrirModal('diario')">Apagar diário</button>
+        </div>
+
+        <div style="border-top:1px solid var(--border); padding-top:0.75rem; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.75rem;">
+          <div>
+            <p style="font-size:0.88rem; font-weight:500;">Excluir conta</p>
+            <p style="font-size:0.78rem; color:var(--muted); margin-top:2px;">Remove sua conta e todos os dados permanentemente.</p>
+          </div>
+          <button class="btn-perigo" onclick="abrirModal('conta')">Excluir conta</button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal">
+    <div class="modal-icon" id="modal-icon">⚠️</div>
+    <h3 id="modal-titulo">Tem certeza?</h3>
+    <p id="modal-desc">Esta ação não pode ser desfeita.</p>
+    <div class="modal-btns">
+      <button class="btn-cancelar" onclick="fecharModal()">Cancelar</button>
+      <button class="btn-confirmar" id="modal-confirmar">Confirmar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ── AUTH ──
+  var usuario = JSON.parse(localStorage.getItem('calma_usuario_ativo') || 'null');
+  if (!usuario) { window.location.href = 'login.html'; }
+
+  var nome = usuario.nome || usuario.email.split('@')[0];
+
+  function preencherUI() {
+    document.getElementById('sb-nome').textContent      = nome;
+    document.getElementById('sb-email').textContent     = usuario.email;
+    document.getElementById('sb-avatar').textContent    = nome.slice(0, 2).toUpperCase();
+    document.getElementById('avatar-grande').textContent = nome.slice(0, 2).toUpperCase();
+    document.getElementById('perfil-nome').textContent  = nome;
+    document.getElementById('perfil-email').textContent = usuario.email;
+    document.getElementById('edit-nome').value  = nome;
+    document.getElementById('edit-email').value = usuario.email;
+  }
+
+  preencherUI();
+
+  // ── ESTATÍSTICAS ──
+  (function() {
+    var totalCheckins = 0;
+    var totalDiario   = 0;
+    var streak        = 0;
+
+    for (var k in localStorage) {
+      if (k.indexOf('calma_checkin_' + usuario.email + '_') === 0) { totalCheckins++; }
+    }
+
+    var entradas = JSON.parse(localStorage.getItem('calma_diario_' + usuario.email) || '[]');
+    totalDiario = entradas.length;
+
+    // Calcula sequência de dias consecutivos
+    var hoje = new Date();
+    for (var i = 0; i < 365; i++) {
+      var d = new Date(hoje);
+      d.setDate(d.getDate() - i);
+      var chave = 'calma_checkin_' + usuario.email + '_' + d.toISOString().slice(0, 10);
+      if (localStorage.getItem(chave)) { streak++; } else { break; }
+    }
+
+    document.getElementById('stats-row').innerHTML =
+      '<div class="stat-box"><span class="stat-num">' + totalCheckins + '</span><p class="stat-lbl">Check-ins feitos</p></div>' +
+      '<div class="stat-box"><span class="stat-num">' + totalDiario + '</span><p class="stat-lbl">Entradas no diário</p></div>' +
+      '<div class="stat-box"><span class="stat-num">' + streak + '</span><p class="stat-lbl">Dias seguidos</p></div>';
+  })();
+
+  // ── EDITAR PERFIL ──
+  function salvarPerfil() {
+    var novoNome  = document.getElementById('edit-nome').value.trim();
+    var novoEmail = document.getElementById('edit-email').value.trim();
+    var emailOk   = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(novoEmail);
+
+    document.getElementById('err-email').classList.remove('vis');
+    document.getElementById('edit-email').classList.remove('error');
+
+    if (!emailOk) {
+      document.getElementById('err-email').classList.add('vis');
+      document.getElementById('edit-email').classList.add('error');
+      return;
+    }
+
+    // Atualiza usuário ativo
+    usuario.nome  = novoNome || nome;
+    usuario.email = novoEmail;
+    localStorage.setItem('calma_usuario_ativo', JSON.stringify(usuario));
+
+    // Atualiza cadastro
+    var usuarios = JSON.parse(localStorage.getItem('calma_usuarios') || '{}');
+    var antigaChave = Object.keys(usuarios).find(function(k) {
+      return k === document.getElementById('edit-email').defaultValue || k === novoEmail;
+    });
+    if (antigaChave && usuarios[antigaChave]) {
+      usuarios[antigaChave].nome = novoNome || nome;
+    }
+    localStorage.setItem('calma_usuarios', JSON.stringify(usuarios));
+
+    nome = usuario.nome;
+    preencherUI();
+
+    var ok = document.getElementById('ok-perfil');
+    ok.classList.add('vis');
+    setTimeout(function() { ok.classList.remove('vis'); }, 2500);
+  }
+
+  // ── ALTERAR SENHA ──
+  function salvarSenha() {
+    var atual = document.getElementById('senha-atual').value;
+    var nova  = document.getElementById('senha-nova').value;
+    var conf  = document.getElementById('senha-conf').value;
+
+    ['err-senha-atual','err-senha-nova','err-senha-conf'].forEach(function(id) {
+      document.getElementById(id).classList.remove('vis');
+    });
+    ['senha-atual','senha-nova','senha-conf'].forEach(function(id) {
+      document.getElementById(id).classList.remove('error');
+    });
+
+    var usuarios = JSON.parse(localStorage.getItem('calma_usuarios') || '{}');
+    var user     = usuarios[usuario.email];
+    var valido   = true;
+
+    if (!user || user.senha !== atual) {
+      document.getElementById('err-senha-atual').classList.add('vis');
+      document.getElementById('senha-atual').classList.add('error');
+      valido = false;
+    }
+
+    if (nova.length < 6) {
+      document.getElementById('err-senha-nova').classList.add('vis');
+      document.getElementById('senha-nova').classList.add('error');
+      valido = false;
+    }
+
+    if (nova !== conf) {
+      document.getElementById('err-senha-conf').classList.add('vis');
+      document.getElementById('senha-conf').classList.add('error');
+      valido = false;
+    }
+
+    if (!valido) return;
+
+    usuarios[usuario.email].senha = nova;
+    localStorage.setItem('calma_usuarios', JSON.stringify(usuarios));
+
+    document.getElementById('senha-atual').value = '';
+    document.getElementById('senha-nova').value  = '';
+    document.getElementById('senha-conf').value  = '';
+
+    var ok = document.getElementById('ok-senha');
+    ok.classList.add('vis');
+    setTimeout(function() { ok.classList.remove('vis'); }, 2500);
+  }
+
+  // ── MODAL ──
+  var acaoAtual = '';
+
+  var MODAIS = {
+    checkins: {
+      icon: '🗑️',
+      titulo: 'Apagar todos os check-ins?',
+      desc: 'Todo o seu histórico de check-ins será removido permanentemente. O diário não será afetado.'
+    },
+    diario: {
+      icon: '📓',
+      titulo: 'Apagar todas as entradas do diário?',
+      desc: 'Todas as suas reflexões escritas serão removidas permanentemente. Os check-ins não serão afetados.'
+    },
+    conta: {
+      icon: '⚠️',
+      titulo: 'Excluir conta permanentemente?',
+      desc: 'Todos os seus dados — check-ins, diário e cadastro — serão apagados. Você será desconectado.'
+    }
+  };
+
+  function abrirModal(acao) {
+    acaoAtual = acao;
+    var cfg = MODAIS[acao];
+    document.getElementById('modal-icon').textContent   = cfg.icon;
+    document.getElementById('modal-titulo').textContent = cfg.titulo;
+    document.getElementById('modal-desc').textContent   = cfg.desc;
+    document.getElementById('modal-overlay').classList.add('vis');
+  }
+
+  function fecharModal() {
+    document.getElementById('modal-overlay').classList.remove('vis');
+    acaoAtual = '';
+  }
+
+  document.getElementById('modal-confirmar').onclick = function() {
+    if (acaoAtual === 'checkins') {
+      for (var k in localStorage) {
+        if (k.indexOf('calma_checkin_' + usuario.email + '_') === 0) {
+          localStorage.removeItem(k);
+        }
+      }
+      fecharModal();
+    }
+
+    else if (acaoAtual === 'diario') {
+      localStorage.removeItem('calma_diario_' + usuario.email);
+      fecharModal();
+    }
+
+    else if (acaoAtual === 'conta') {
+      // Remove check-ins
+      for (var k in localStorage) {
+        if (k.indexOf('calma_checkin_' + usuario.email + '_') === 0) {
+          localStorage.removeItem(k);
+        }
+      }
+      // Remove diário
+      localStorage.removeItem('calma_diario_' + usuario.email);
+      // Remove do cadastro
+      var usuarios = JSON.parse(localStorage.getItem('calma_usuarios') || '{}');
+      delete usuarios[usuario.email];
+      localStorage.setItem('calma_usuarios', JSON.stringify(usuarios));
+      // Remove sessão
+      localStorage.removeItem('calma_usuario_ativo');
+      window.location.href = 'index.html';
+    }
+  };
+
+  // Fecha modal clicando fora
+  document.getElementById('modal-overlay').addEventListener('click', function(e) {
+    if (e.target === this) { fecharModal(); }
+  });
+
+  function sair() {
+    localStorage.removeItem('calma_usuario_ativo');
+    window.location.href = 'login.html';
+  }
+</script>
+
+</body>
+</html>
